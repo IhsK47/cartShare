@@ -12,7 +12,6 @@ skills-lock.json
 # Environment files
 **/.env
 **/.env.*
-!**/.env.example
 
 # Generated Prisma client
 **/generated/prisma/

@@ -1,6 +1,8 @@
 import Hapi from "@hapi/hapi";
 import prisma from "./config/prisma.js";
-//import registerRoutes from "./routes/register-routes.js";
+import * as routes from "./routes/registerRoutes.js";
+
+//controller layer
 
 const init = async () => {
   const server = Hapi.server({
@@ -9,55 +11,17 @@ const init = async () => {
   });
 
   const count = await prisma.cart.findMany();
-  console.log ("count: ", count)
+  console.log("count: ", count);
 
-//   const personal = await prisma.cart.upsert({
-//         where: { name: 'PERSONAL',
-//           joinCode: "meh"
-//         },
-//         update: {},
-//         create: { name: 'PERSONAL',
-//           joinCode: "meh"
-//          },
-//     });
+  // console.log("made or wha?", {personal, item1} )
 
-//   const item1 = await prisma.item.create({
-//     data: {
-//         name: 'Buy bread',
-//         cartId: personal.id,
-//     },
-// });
 
- // console.log("made or wha?", {personal, item1} )
+  routes.healthCheck(server)
+  routes.name(server)
 
-  await server.route({ //health
-    //get method
-    method: "GET",
-    path: "/health",
-    handler: (request, h) => {
-      //req is incoming, h is output
-      return {
-        status: "OK",
-        timestamp: new Date().toISOString(),
-        message: "cartshare backend is running",
-      };
-    },
-  });
+  
 
-  await server.route( //example
-    {
-    //get method
-    method: "GET",
-    path: "/hello/{name}",
-    handler: (request, h) => {
-      return {
-        message: "hello," + request.params.name + count + "well",
-      };
-    },
-  });
-
-  await server.route(
-    {
+  await server.route({
     //get method
     method: "GET",
     path: "/carts",
@@ -68,17 +32,17 @@ const init = async () => {
     },
   });
 
-  await server.route(
-    {
+  await server.route({
     //get method
     method: "GET",
     path: "/cart/{cartId}",
     handler: (request, h) => {
       return {
-        message: "here is the list of carts:" + prisma.cart.findUnique( {
-          where: {id: cartId}
-      }),
-
+        message:
+          "here is the list of carts:" +
+          prisma.cart.findUnique({
+            where: { id: cartId },
+          }),
       };
     },
   });
@@ -102,7 +66,6 @@ const init = async () => {
   await prisma.$connect();
   await server.start(); //wakeup hapi.js and get
   console.log("Server running on %s", server.info.uri);
-
 };
 
 process.on("unhandledRejection", (err) => {
@@ -111,11 +74,11 @@ process.on("unhandledRejection", (err) => {
 });
 
 init()
-    .then(async () => {
-        await prisma.$disconnect();
-    })
-    .catch(async (e) => {
-        console.error(e);
-        await prisma.$disconnect();
-        process.exit(1);
-    });
+  .then(async () => {
+    await prisma.$disconnect();
+  })
+  .catch(async (e) => {
+    console.error(e);
+    await prisma.$disconnect();
+    process.exit(1);
+  });

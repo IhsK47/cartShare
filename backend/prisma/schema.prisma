@@ -25,7 +25,6 @@ model Cart {
 model User {
   id    Int   @id @default(autoincrement())
   name  String
-  role  Role  
   carts UserInCart[]
 }
 
@@ -41,6 +40,7 @@ model UserInCart {
   user  User    @relation(fields: [userId], references: [id]) //field has to ref an already existing field, 
   cartId Int
   cart  Cart    @relation(fields: [cartId], references: [id])
+  Role  Role @default(USER)
 
   @@id([userId, cartId]) // Composite ID
 
@@ -48,7 +48,7 @@ model UserInCart {
 
 
 enum Role {
-  OWNER
+  ADMIN
   USER 
 }
 
