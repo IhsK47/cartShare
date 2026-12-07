@@ -7,3 +7,4 @@
 - When a change is made, test the program and ensure the program is able to run without crashing/error.
 - In explanations, name the relevant files and describe how the flow moves between them.
 - Label every suggested code snippet with the file it belongs in (for example, `backend/src/routes/carts.routes.js`).
+- For anything using the email, ensure toLowerCase() is used.
