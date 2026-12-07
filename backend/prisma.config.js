@@ -14,5 +14,3 @@ export default defineConfig({
     url: env("DIRECT_URL"),
   },
 });
-
-console.log( env("DIRECT_URL") )

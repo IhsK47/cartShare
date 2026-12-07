@@ -1,0 +1,17 @@
+BEGIN;
+
+ALTER TABLE "User" DROP COLUMN "role";
+DROP TYPE "Role";
+CREATE TYPE "Role" AS ENUM ('ADMIN', 'USER');
+
+ALTER TABLE "UserInCart"
+ADD COLUMN "role" "Role" NOT NULL DEFAULT 'USER';
+
+ALTER TABLE "User"
+ADD COLUMN "email" TEXT NOT NULL,
+ADD COLUMN "name" TEXT,
+ADD COLUMN "password" TEXT NOT NULL;
+
+CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
+
+COMMIT;

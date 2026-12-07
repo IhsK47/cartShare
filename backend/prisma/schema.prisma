@@ -10,45 +10,43 @@ generator client {
 }
 
 datasource db {
-  provider  = "postgresql"
+  provider = "postgresql"
 }
 
-
 model Cart {
-  id        Int     @id @default(autoincrement())
-  name      String
-  joinCode  String  @unique
-  users     UserInCart[]
-  items     Item[]
+  id       Int          @id @default(autoincrement())
+  name     String
+  joinCode String       @unique
+  users    UserInCart[]
+  items    Item[]
 }
 
 model User {
-  id    Int   @id @default(autoincrement())
-  name  String
-  carts UserInCart[]
+  id       Int          @id @default(autoincrement())
+  email    String       @unique
+  name     String?
+  password String
+  carts    UserInCart[]
 }
 
 model Item {
-   id  Int       @id @default(autoincrement())
-  name String
+  id     Int    @id @default(autoincrement())
+  name   String
   cartId Int
-  cart Cart  @relation(fields: [cartId], references: [id])
+  cart   Cart   @relation(fields: [cartId], references: [id])
 }
 
 model UserInCart {
-  userId Int    //this is the data in the db, whereas next line is the relation
-  user  User    @relation(fields: [userId], references: [id]) //field has to ref an already existing field, 
+  userId Int //this is the data in the db, whereas next line is the relation
+  user   User @relation(fields: [userId], references: [id]) //field has to ref an already existing field, 
   cartId Int
-  cart  Cart    @relation(fields: [cartId], references: [id])
-  Role  Role @default(USER)
+  cart   Cart @relation(fields: [cartId], references: [id])
+  role   Role @default(USER)
 
   @@id([userId, cartId]) // Composite ID
-
 }
-
 
 enum Role {
   ADMIN
-  USER 
+  USER
 }
-

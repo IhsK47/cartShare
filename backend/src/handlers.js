@@ -18,4 +18,6 @@ export const getName = (request, h) => {
 }
 
 
-
+export const getCarts = () => {
+    
+}
