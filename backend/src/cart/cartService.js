@@ -15,5 +15,9 @@ export const getCartById = async (id) => { //not tested
     return cart;
 }
 
+const genCode = () => {
+    //alphanumerical 8 digit or that hex shi
+}
+
 // TODO: Add cart creation and unique joinCode generation here.
 // TODO: Add owner-only rename/delete rules here.

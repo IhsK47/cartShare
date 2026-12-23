@@ -1,14 +1,16 @@
 import prisma from "../config/prisma.js";
+import * as service from "./cartService.js"
+
+//mapping
 
 export const registerCartRoutes = (server, count) => {
+  
   server.route({
     //get method
     method: "GET",
     path: "/carts",
     handler: (request, h) => {
-      return {
-        message: "here is the list of carts:" + count,
-      };
+      return service.getAllCarts
     },
   });
 
@@ -16,7 +18,8 @@ export const registerCartRoutes = (server, count) => {
     //get method
     method: "GET",
     path: "/cart/{cartId}",
-    handler: (request, h) => {
+    handler: (request, h) => {   
+      //when changing to actual handler, we can pass JUST id as copilot suggested
       return {
         message:
           "here is the list of carts:" +
@@ -26,4 +29,10 @@ export const registerCartRoutes = (server, count) => {
       };
     },
   });
+
+  // server.route({
+  //   method: "POST",
+  //   path: "/cart"
+
+  // })
 };
