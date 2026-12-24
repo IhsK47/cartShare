@@ -24,3 +24,5 @@ export const registerUserRoutes = (server) => {
 }
 
 //setters for all three
+
+//delete user

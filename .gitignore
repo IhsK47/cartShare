@@ -18,3 +18,5 @@ skills-lock.json
 **/generated/prisma/
 
 backend/src/test.html
+
+.prettierrc.json

@@ -18,6 +18,12 @@ Backend package configuration, dependencies, and environment files live in `back
 
 Create `backend/.env` with `DATABASE_URL` and `DIRECT_URL`, then run these commands from `backend/`:
 
+## Tests
+
+HTTP Requests using postman:
+https://i-kabir1210-9769347.postman.co/workspace/cartShare~8554f3f0-dd8a-4f7a-b6b7-a39750808a9a/collection/57644256-b94d6611-add4-4e65-8ef0-d5564f3d32f6?action=share&source=copy-link&creator=57644256
+
+
 ```sh
 npm start
 ```

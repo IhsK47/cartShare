@@ -2,46 +2,48 @@
 
 import prisma from "../config/prisma.js";
 
+export const getUserById = async (request, h) => {
+    //not tested
 
-export const getUserById = async (request, h) => { //not tested
-
-    var id = request.params.id
+    var id = request.params.id;
 
     console.log("id in getUser: ", id);
-    
 
     var user = await prisma.user.findUnique({
-        where: {id: Number(id) }
-    })
+        where: { id: Number(id) },
+    });
 
     console.log("user: ", user);
-    
 
-    if(!user) return h.response(
-        { message: "User not found, check ID again",
-        statusCode: "404"
-        }).code(404);
+    if (!user)
+        return h
+            .response({
+                message: "User not found, check ID again",
+                statusCode: "404",
+            })
+            .code(404);
 
     return user;
-}
+};
 
-
-  //needs testing
 export const createUser = async (request, h) => {
+    const userInfo = request.payload;
 
-    var userInfo = request.params
+    if (!userInfo.email) return { message: "u didnt give an email" };
+    if (!userInfo.password) return { message: "u didnt give an password lolz" };
 
-
-    var user = prisma.user.create( {
+    const user = prisma.user.create({
         data: {
             email: userInfo.email,
-            name: userInfo.userName,
-            password: userInfo.password
+            name: userInfo.name,
+            password: userInfo.password,
+        },
+    });
 
-        }
-    } )
+    if (!userInfo) return { message: "no data received" };
+    if (!user) return { message: "summat went wrong" };
 
     return user;
-}
+};
 
 //password hashing
