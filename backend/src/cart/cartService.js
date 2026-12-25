@@ -35,9 +35,7 @@ export const createCart = (request, h) => {
         data: {
             name: cartInfo.name,
             joinCode: genCode,
-        },
-        //   users    UserInCart[]
-        //   items    Item[]
+        }
     });
 
     return cart;

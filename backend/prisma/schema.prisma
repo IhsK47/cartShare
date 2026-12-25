@@ -16,7 +16,7 @@ model Cart {
   name     String
   joinCode String       @unique
   users    UserInCart[] //basically cart to user
-  items    Item[]       //this line itself is not an array, rather a virtual rep
+  items    Item[] //this line itself is not an array, rather a virtual rep
 }
 
 model User {
@@ -28,12 +28,12 @@ model User {
 }
 
 model Item {
-  id      Int    @id @default(autoincrement())
-  name    String
-  done    Boolean @default(false)
-  info    String?
-  cartId  Int
-  cart    Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  id     Int     @id @default(autoincrement())
+  name   String
+  done   Boolean @default(false)
+  info   String?
+  cartId Int
+  cart   Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
 }
 
 model UserInCart {
