@@ -17,7 +17,7 @@ export const registerCartRoutes = (server) => {
     method: "GET",
     path: "/cart/{id}",
     handler: (request, h) => {
-      return service.getCartById(request.params.id, h);
+      let cart = service.getCartById(request.params.id, h);
       console.log(cart);
       return cart;
     },

@@ -1,6 +1,4 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
+// learn more - schema file docs: https://pris.ly/d/prisma-schema
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 // fieldname datatype  @decorators
@@ -17,8 +15,8 @@ model Cart {
   id       Int          @id @default(autoincrement())
   name     String
   joinCode String       @unique
-  users    UserInCart[]
-  items    Item[]
+  users    UserInCart[] //basically cart to user
+  items    Item[]       //this line itself is not an array, rather a virtual rep
 }
 
 model User {
@@ -30,17 +28,19 @@ model User {
 }
 
 model Item {
-  id     Int    @id @default(autoincrement())
-  name   String
-  cartId Int
-  cart   Cart   @relation(fields: [cartId], references: [id])
+  id      Int    @id @default(autoincrement())
+  name    String
+  done    Boolean @default(false)
+  info    String?
+  cartId  Int
+  cart    Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
 }
 
 model UserInCart {
   userId Int //this is the data in the db, whereas next line is the relation
-  user   User @relation(fields: [userId], references: [id]) //field has to ref an already existing field, 
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade) //field has to ref an already existing field 
   cartId Int
-  cart   Cart @relation(fields: [cartId], references: [id])
+  cart   Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
   role   Role @default(USER)
 
   @@id([userId, cartId]) // Composite ID

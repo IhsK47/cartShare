@@ -3,17 +3,12 @@
 import prisma from "../config/prisma.js";
 
 export const getUserById = async (request, h) => {
-    //not tested
-
     var id = request.params.id;
-
     console.log("id in getUser: ", id);
 
     var user = await prisma.user.findUnique({
         where: { id: Number(id) },
     });
-
-    console.log("user: ", user);
 
     if (!user)
         return h

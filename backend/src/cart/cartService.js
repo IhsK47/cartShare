@@ -9,8 +9,12 @@ export const getAllCarts = async () => {
 
 export const getCartById = async (id, h) => {
     id = Number(id);
+
+    console.log("id: ", id);
+    
+    
     let cart = await prisma.cart.findUnique({
-        data: { id: id },
+        where: { id: Number(id) },
     });
 
     if (!cart)
@@ -21,7 +25,7 @@ export const getCartById = async (id, h) => {
             })
             .code(404);
 
-    return await cart;
+    return cart;
 };
 
 export const createCart = (request, h) => {
