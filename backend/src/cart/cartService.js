@@ -11,8 +11,7 @@ export const getCartById = async (id, h) => {
     id = Number(id);
 
     console.log("id: ", id);
-    
-    
+
     let cart = await prisma.cart.findUnique({
         where: { id: Number(id) },
     });
@@ -34,11 +33,33 @@ export const createCart = (request, h) => {
     const cart = prisma.cart.create({
         data: {
             name: cartInfo.name,
-            joinCode: genCode,
-        }
+            joinCode: genCode(),
+        },
     });
 
     return cart;
+};
+
+export const updateCart = async (request, h) => {
+    let id = Number(request.params.id); //this and
+    let data = request.payload ?? {}; //this could be done at the route stage
+
+    //should be logic validation here e.g. does id 42 exist?
+
+    const cart = await prisma.cart.update({
+        where: { id: Number(id) },
+        data: data,
+    });
+
+    return cart
+};
+
+export const deleteCart = async (id, h) => {
+    const deletion = prisma.cart.delete({
+        where: { id: Number(id) },
+    });
+
+    return deletion;
 };
 
 const genCode = () => {

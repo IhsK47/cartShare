@@ -15,7 +15,7 @@ model Cart {
   id       Int          @id @default(autoincrement())
   name     String
   joinCode String       @unique
-  users    UserInCart[] //basically cart to user
+  users    CartUser[] //basically cart to user
   items    Item[] //this line itself is not an array, rather a virtual rep
 }
 
@@ -24,7 +24,7 @@ model User {
   email    String       @unique
   name     String?
   password String
-  carts    UserInCart[]
+  carts    CartUser[]
 }
 
 model Item {
@@ -36,17 +36,17 @@ model Item {
   cart   Cart    @relation(fields: [cartId], references: [id], onDelete: Cascade)
 }
 
-model UserInCart {
+model CartUser {
   userId Int //this is the data in the db, whereas next line is the relation
   user   User @relation(fields: [userId], references: [id], onDelete: Cascade) //field has to ref an already existing field 
   cartId Int
   cart   Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
-  role   Role @default(USER)
+  role   Role @default(MEMBER)
 
   @@id([userId, cartId]) // Composite ID
 }
 
 enum Role {
   ADMIN
-  USER
+  MEMBER
 }
