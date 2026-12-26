@@ -45,6 +45,12 @@ export const updateCart = async (request, h) => {
     let data = request.payload ?? {}; //this could be done at the route stage
 
     //should be logic validation here e.g. does id 42 exist?
+    //also store users role
+
+    //check id, if not return h with correct {message: , responseCode:} and correct .code()
+
+    //if data is carts name, only admin can update that
+    //else:
 
     const cart = await prisma.cart.update({
         where: { id: Number(id) },
@@ -74,5 +80,4 @@ const genCode = () => {
     return code;
 };
 
-// TODO: Add cart creation and unique joinCode generation here.
 // TODO: Add owner-only rename/delete rules here.

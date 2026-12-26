@@ -1,6 +1,7 @@
 import Hapi from "@hapi/hapi";
 import prisma from "./config/prisma.js";
 import { registerCartRoutes } from "./cart/cartRoutes.js";
+import { registerItemRoutes } from "./item/itemRoutes.js";
 import { registerSystemRoutes } from "./system/systemRoutes.js";
 import { registerUserRoutes } from "./user/userRoutes.js"; 
 import { registerCartUserRoutes } from "./cartUser/cartUserRoutes.js";
@@ -11,10 +12,9 @@ const init = async () => {
     host: "localhost", //probably gonna changed to be www.cartshare.com
   }); 
 
-  let x = await prisma.cartUser.updateMany({ where: { role: 'USER' }, data: { role: 'MEMBER' } })
-
   registerSystemRoutes(server);
   registerCartRoutes(server);
+  registerItemRoutes(server);
   registerUserRoutes(server)
   registerCartUserRoutes(server)
 

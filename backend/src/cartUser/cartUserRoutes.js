@@ -8,5 +8,9 @@ export const registerCartUserRoutes = (server) => {
     path: "/cartUser",
     handler: (request) => service.createCartUser(request),
   });
+
+
+  
+
 };
 

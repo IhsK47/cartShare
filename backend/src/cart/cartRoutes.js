@@ -45,7 +45,7 @@ export const registerCartRoutes = (server) => {
         method: "DELETE",
         path: "/cart/{id}",
         handler: (request, h) => {
-            //shape/type etc validation here plez            
+            //shape/type etc validation here plez         
             return service.deleteCart(request.params.id, h);
         },
     }); 
